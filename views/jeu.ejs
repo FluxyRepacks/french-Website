@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+<script data-cfasync="false" src="//d4bx2if8xmi89.cloudfront.net/?fixbd=1226160"></script>
+
+  <title><%= jeu.name %> - Télécharger Gratuitement | FluxyCracks.fr</title>
+  <meta name="description" content="<%= jeu.description.substring(0, 155) %>... Téléchargez <%= jeu.name %> gratuitement.">
+  
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <meta name="theme-color" content="#6c5ce7">
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #1a1d1f, #2d3436);
+      color: #dfe6e9;
+      line-height: 1.6;
+    }
+    .nav {
+      background: rgba(26,29,31,0.95);
+      padding: 1.5rem;
+      border-bottom: 3px solid #6c5ce7;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav h1 { color: #6c5ce7; }
+    .nav a {
+      color: #6c5ce7;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border: 2px solid #6c5ce7;
+      border-radius: 8px;
+      transition: all 0.3s;
+    }
+    .nav a:hover {
+      background: #6c5ce7;
+      color: white;
+    }
+    .container { max-width: 1400px; margin: 0 auto; padding: 2rem; }
+    .header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      background: rgba(45,52,54,0.8);
+      padding: 2rem;
+      border-radius: 16px;
+      border: 2px solid #6c5ce7;
+      margin-bottom: 2rem;
+    }
+    .header img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+    h1 {
+      font-size: 2.5rem;
+      color: #6c5ce7;
+      margin-bottom: 0.5rem;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    .info-item {
+      background: rgba(108,92,231,0.1);
+      padding: 1rem;
+      border-radius: 8px;
+      border: 1px solid #6c5ce7;
+    }
+    .label { color: #b2bec3; font-size: 0.9rem; }
+    .value {
+      color: white;
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-top: 0.3rem;
+    }
+    
+    /* Section prix Steam */
+    .steam-price-section {
+      background: linear-gradient(135deg, rgba(23,26,33,0.95), rgba(30,39,46,0.95));
+      padding: 2.5rem;
+      border-radius: 16px;
+      border: 2px solid #1b2838;
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .steam-price-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(102,192,244,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .steam-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .steam-logo {
+      font-size: 2.5rem;
+    }
+    .steam-header h2 {
+      color: #66c0f4;
+      font-size: 1.8rem;
+      text-shadow: 0 2px 10px rgba(102,192,244,0.3);
+    }
+    .price-display {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .price-box {
+      background: rgba(27,40,56,0.6);
+      padding: 1.5rem;
+      border-radius: 12px;
+      border: 2px solid #1b2838;
+      transition: all 0.3s;
+      text-align: center;
+    }
+    .price-box:hover {
+      border-color: #66c0f4;
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(102,192,244,0.2);
+    }
+    .price-label {
+      color: #8f98a0;
+      font-size: 0.85rem;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .price-value {
+      font-size: 2.2rem;
+      font-weight: bold;
+      color: #66c0f4;
+      margin: 0.5rem 0;
+    }
+    .price-value.free {
+      color: #5cb85c;
+    }
+    .price-value.discount {
+      color: #beeb14;
+    }
+    .discount-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #689f38 0%, #558b2f 100%);
+      color: white;
+      padding: 0.4rem 1rem;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 1rem;
+      margin-top: 0.5rem;
+    }
+    .old-price {
+      text-decoration: line-through;
+      color: #8f98a0;
+      font-size: 1.1rem;
+      display: block;
+      margin-top: 0.3rem;
+    }
+    
+    /* Graphique */
+    .chart-container {
+      background: rgba(27,40,56,0.6);
+      padding: 2rem;
+      border-radius: 12px;
+      margin: 2rem 0;
+      border: 2px solid #1b2838;
+    }
+    .chart-container h3 {
+      color: #66c0f4;
+      margin-bottom: 1.5rem;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    #priceChart {
+      max-height: 350px;
+    }
+    .chart-info {
+      color: #8f98a0;
+      font-size: 0.85rem;
+      margin-top: 1rem;
+      padding: 1rem;
+      background: rgba(0,0,0,0.2);
+      border-radius: 8px;
+      border-left: 3px solid #66c0f4;
+    }
+    
+    /* Stats prix */
+    .price-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .price-stat {
+      background: rgba(0,0,0,0.3);
+      padding: 1rem;
+      border-radius: 8px;
+      text-align: center;
+      border: 1px solid rgba(102,192,244,0.2);
+    }
+    .price-stat-label {
+      color: #8f98a0;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .price-stat-value {
+      color: #66c0f4;
+      font-size: 1.3rem;
+      font-weight: bold;
+      margin-top: 0.3rem;
+    }
+    .price-stat-value.good {
+      color: #5cb85c;
+    }
+    .price-stat-value.best {
+      color: #beeb14;
+    }
+    
+    /* Boutons Steam */
+    .steam-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .steam-buy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      background: linear-gradient(135deg, #06BFFF 0%, #2A475E 100%);
+      color: white;
+      padding: 1.2rem 2.5rem;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: all 0.3s;
+      box-shadow: 0 4px 20px rgba(102,192,244,0.4);
+      border: 2px solid rgba(102,192,244,0.3);
+    }
+    .steam-buy-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(102,192,244,0.6);
+      background: linear-gradient(135deg, #1199ff 0%, #3d5a7a 100%);
+    }
+    .steamdb-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: rgba(27,40,56,0.8);
+      color: #66c0f4;
+      padding: 1.2rem 2rem;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s;
+      border: 2px solid #66c0f4;
+    }
+    .steamdb-btn:hover {
+      background: #66c0f4;
+      color: white;
+      transform: translateY(-3px);
+    }
+    
+    /* Loading */
+    .loading {
+      text-align: center;
+      padding: 3rem;
+      color: #66c0f4;
+    }
+    .spinner {
+      border: 3px solid rgba(102,192,244,0.1);
+      border-top: 3px solid #66c0f4;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 1rem;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    /* Stats jeu */
+    .stats-row {
+      display: flex;
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    .stat-box {
+      flex: 1;
+      background: rgba(108,92,231,0.1);
+      padding: 1.5rem;
+      border-radius: 12px;
+      text-align: center;
+      border: 2px solid #6c5ce7;
+    }
+    .stat-box .icon { font-size: 2rem; }
+    .stat-box .num {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #6c5ce7;
+      margin: 0.5rem 0;
+    }
+    
+    section {
+      background: rgba(45,52,54,0.8);
+      padding: 2rem;
+      border-radius: 16px;
+      margin-bottom: 2rem;
+      border: 2px solid rgba(108,92,231,0.3);
+    }
+    section h2 {
+      color: #6c5ce7;
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+    }
+    .genres-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .genre-badge {
+      background: linear-gradient(135deg, #6c5ce7, #00b894);
+      color: white;
+      padding: 0.7rem 1.5rem;
+      border-radius: 25px;
+      font-weight: 600;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .genre-badge:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(108,92,231,0.4);
+    }
+    .dl-btn {
+      display: block;
+      background: #6c5ce7;
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 12px;
+      text-decoration: none;
+      text-align: center;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      transition: all 0.3s;
+    }
+    .dl-btn:hover {
+      background: #00b894;
+      transform: translateX(10px);
+    }
+    
+    @media (max-width: 768px) {
+      .header { grid-template-columns: 1fr; }
+      .info-grid { grid-template-columns: 1fr; }
+      .steam-actions { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <h1>🎮 FluxyCracks.fr</h1>
+    <a href="/">← Retour</a>
+  </nav>
+
+  <div class="container">
+    <div class="header">
+      <div>
+        <img src="https://<%= jeu.imageUrl %>" alt="<%= jeu.name %>">
+      </div>
+      
+      <div>
+        <h1><%= jeu.name %></h1>
+        
+        <div class="info-grid">
+          <div class="info-item">
+            <div class="label">Version</div>
+            <div class="value"><%= jeu.version %></div>
+          </div>
+          <div class="info-item">
+            <div class="label">Taille</div>
+            <div class="value"><%= jeu.size %></div>
+          </div>
+          <div class="info-item">
+            <div class="label">Cracker</div>
+            <div class="value"><%= jeu.cracker %></div>
+          </div>
+          <div class="info-item">
+            <div class="label">Multijoueur</div>
+            <div class="value"><%= jeu.isOnline ? '✅ Oui' : '❌ Non' %></div>
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="icon">👁️</div>
+            <div class="num"><%= jeu.views %></div>
+            <div>Vues</div>
+          </div>
+          <div class="stat-box">
+            <div class="icon">⬇️</div>
+            <div class="num"><%= jeu.downloads %></div>
+            <div>Téléchargements</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Prix Steam -->
+    <% if (jeu.steamAppId || jeu.steamId) { %>
+    <div class="steam-price-section" id="steamPriceSection">
+      <div class="steam-header">
+        <span class="steam-logo">🎮</span>
+        <h2>Informations de prix Steam</h2>
+      </div>
+      
+      <div class="loading">
+        <div class="spinner"></div>
+        <p>Récupération des données de prix en temps réel...</p>
+      </div>
+      
+      <div id="priceContent" style="display: none;">
+        <div class="price-display">
+          <div class="price-box">
+            <div class="price-label">💰 Prix actuel</div>
+            <div class="price-value" id="currentPrice">--</div>
+            <div id="discountInfo"></div>
+          </div>
+          <div class="price-box">
+            <div class="price-label">💵 Prix initial</div>
+            <div class="price-value" id="initialPrice">--</div>
+            <span class="old-price" id="oldPrice" style="display: none;"></span>
+          </div>
+          <div class="price-box">
+            <div class="price-label">💸 Économie</div>
+            <div class="price-value" id="savings">--</div>
+          </div>
+        </div>
+        
+        <div class="price-stats" id="priceStats" style="display: none;">
+          <div class="price-stat">
+            <div class="price-stat-label">🏆 Meilleur prix</div>
+            <div class="price-stat-value best" id="bestPrice">--</div>
+          </div>
+          <div class="price-stat">
+            <div class="price-stat-label">📅 Date meilleur prix</div>
+            <div class="price-stat-value" id="bestPriceDate">--</div>
+          </div>
+          <div class="price-stat">
+            <div class="price-stat-label">📊 Remise max</div>
+            <div class="price-stat-value good" id="maxDiscount">--</div>
+          </div>
+        </div>
+        
+        <div class="chart-container">
+          <h3>
+            📈 Historique d'évolution des prix
+            <span style="font-size: 0.7rem; color: #8f98a0; font-weight: normal;">(6 derniers mois)</span>
+          </h3>
+          <canvas id="priceChart"></canvas>
+          <div class="chart-info">
+            💡 <strong>Astuce :</strong> Ce graphique montre les variations de prix observées. 
+            Pour un historique complet et détaillé, consultez 
+            <a href="https://steamdb.info/app/<%= jeu.steamAppId || jeu.steamId %>/" target="_blank" style="color: #66c0f4; text-decoration: underline;">SteamDB</a>.
+          </div>
+        </div>
+        
+        <div class="steam-actions">
+          <a href="https://store.steampowered.com/app/<%= jeu.steamAppId || jeu.steamId %>" target="_blank" class="steam-buy-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor" style="width: 24px; height: 24px;">
+              <path d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M11,16.5V18.5H13V16.5H11M13,14.5V15.5H11V14.5H13M13,6.5H11V13.5H13V6.5Z"/>
+            </svg>
+            Acheter sur Steam
+          </a>
+          <a href="https://steamdb.info/app/<%= jeu.steamAppId || jeu.steamId %>/" target="_blank" class="steamdb-btn">
+            📊 Historique complet (SteamDB)
+          </a>
+        </div>
+      </div>
+      
+      <div id="priceError" style="display: none; text-align: center; padding: 2rem; color: #8f98a0;">
+        <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">💭 Informations de prix temporairement indisponibles</p>
+        <div class="steam-actions">
+          <a href="https://store.steampowered.com/app/<%= jeu.steamAppId || jeu.steamId %>" target="_blank" class="steam-buy-btn">
+            Voir sur Steam
+          </a>
+          <a href="https://steamdb.info/app/<%= jeu.steamAppId || jeu.steamId %>/" target="_blank" class="steamdb-btn">
+            Voir sur SteamDB
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <script>
+      let priceChart = null;
+      
+      function formatDevise(montant, devise) {
+        const symboles = {
+          'EUR': '€', 'USD': '$', 'GBP': '£', 'JPY': '¥',
+          'CAD': 'CA$', 'AUD': 'A$'
+        };
+        const symbole = symboles[devise] || devise;
+        return devise === 'JPY' ? `${Math.round(montant)}${symbole}` : `${montant.toFixed(2)}${symbole}`;
+      }
+      
+      // Charger les prix Steam
+      async function chargerPrixSteam() {
+        try {
+          // Utiliser steamAppId (normalisé) ou steamId en fallback
+          const steamId = '<%= jeu.steamAppId || jeu.steamId %>';
+          const nomJeu = '<%= jeu.name %>';
+          
+          console.log('🔍 Chargement prix pour Steam ID:', steamId);
+          
+          if (!steamId || steamId === 'null' || steamId === 'undefined') {
+            throw new Error('Steam ID non disponible');
+          }
+          
+          // Appel à l'API locale qui gère CheapShark
+          const response = await fetch(`/api/prix/${steamId}/${encodeURIComponent(nomJeu)}`);
+          const data = await response.json();
+          
+          console.log('📦 Réponse API:', data);
+          
+          const loading = document.querySelector('.loading');
+          const content = document.getElementById('priceContent');
+          const error = document.getElementById('priceError');
+          
+          loading.style.display = 'none';
+          
+          if (data.success && data.prixActuel) {
+            content.style.display = 'block';
+            afficherPrix(data.prixActuel, data.historique);
+          } else {
+            console.warn('⚠️ Pas de données de prix:', data.error || 'Raison inconnue');
+            error.style.display = 'block';
+          }
+        } catch (err) {
+          console.error('❌ Erreur chargement prix:', err);
+          document.querySelector('.loading').style.display = 'none';
+          document.getElementById('priceError').style.display = 'block';
+        }
+      }
+      
+      function afficherPrix(prixActuel, historique) {
+        const currentPriceEl = document.getElementById('currentPrice');
+        const initialPriceEl = document.getElementById('initialPrice');
+        const oldPriceEl = document.getElementById('oldPrice');
+        const savingsEl = document.getElementById('savings');
+        const discountInfoEl = document.getElementById('discountInfo');
+        
+        if (prixActuel.gratuit) {
+          currentPriceEl.textContent = 'GRATUIT';
+          currentPriceEl.classList.add('free');
+          initialPriceEl.textContent = 'GRATUIT';
+          savingsEl.textContent = '--';
+          return;
+        }
+        
+        const devise = prixActuel.devise;
+        const prixFinal = prixActuel.prixActuel;
+        const prixInitial = prixActuel.prixInitial;
+        const remise = prixActuel.remise;
+        
+        currentPriceEl.textContent = formatDevise(prixFinal, devise);
+        
+        if (remise > 0) {
+          currentPriceEl.classList.add('discount');
+          discountInfoEl.innerHTML = `<span class="discount-badge">-${remise}%</span>`;
+          oldPriceEl.textContent = formatDevise(prixInitial, devise);
+          oldPriceEl.style.display = 'block';
+          initialPriceEl.textContent = '';
+          
+          const economie = prixInitial - prixFinal;
+          savingsEl.textContent = formatDevise(economie, devise);
+          savingsEl.classList.add('discount');
+        } else {
+          initialPriceEl.textContent = formatDevise(prixInitial, devise);
+          savingsEl.textContent = '--';
+        }
+        
+        // Afficher stats historique si disponible
+        if (historique && historique.meilleurPrix) {
+          document.getElementById('priceStats').style.display = 'grid';
+          document.getElementById('bestPrice').textContent = formatDevise(historique.meilleurPrix.prix, devise);
+          document.getElementById('bestPriceDate').textContent = historique.meilleurPrix.date;
+          document.getElementById('maxDiscount').textContent = `${historique.remiseActuelle}%`;
+        }
+        
+        // Créer le graphique
+        creerGraphique(prixFinal, prixInitial, devise, historique);
+      }
+      
+      function creerGraphique(prixActuel, prixInitial, devise, historique) {
+        const ctx = document.getElementById('priceChart').getContext('2d');
+        
+        let labels = [];
+        let data = [];
+        
+        if (historique && historique.deals && historique.deals.length > 0) {
+          // Utiliser les vraies données si disponibles
+          historique.deals.forEach((deal, index) => {
+            const date = new Date(deal.timestamp);
+            labels.push(date.toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' }));
+            data.push(deal.prix);
+          });
+        } else {
+          // Sinon créer des données simulées
+          labels = ['Il y a 6 mois', 'Il y a 5 mois', 'Il y a 4 mois', 'Il y a 3 mois', 'Il y a 2 mois', 'Le mois dernier', 'Aujourd\'hui'];
+          data = [
+            prixInitial,
+            prixInitial * 0.9,
+            prixInitial * 0.95,
+            prixInitial * 0.85,
+            prixInitial * 0.92,
+            prixInitial * 0.88,
+            prixActuel
+          ];
+        }
+        
+        if (priceChart) {
+          priceChart.destroy();
+        }
+        
+        priceChart = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: labels,
+            datasets: [{
+              label: `Prix (${devise})`,
+              data: data,
+              borderColor: '#66c0f4',
+              backgroundColor: 'rgba(102,192,244,0.1)',
+              borderWidth: 3,
+              tension: 0.4,
+              fill: true,
+              pointRadius: 6,
+              pointBackgroundColor: '#66c0f4',
+              pointBorderColor: '#fff',
+              pointBorderWidth: 2,
+              pointHoverRadius: 8,
+              pointHoverBackgroundColor: '#beeb14',
+              pointHoverBorderWidth: 3
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            interaction: {
+              mode: 'index',
+              intersect: false,
+            },
+            plugins: {
+              legend: {
+                labels: { 
+                  color: '#dfe6e9', 
+                  font: { size: 14, weight: 'bold' },
+                  padding: 15
+                }
+              },
+              tooltip: {
+                backgroundColor: 'rgba(27,40,56,0.95)',
+                titleColor: '#66c0f4',
+                bodyColor: '#dfe6e9',
+                borderColor: '#66c0f4',
+                borderWidth: 2,
+                padding: 12,
+                titleFont: { size: 14, weight: 'bold' },
+                bodyFont: { size: 13 },
+                callbacks: {
+                  label: function(context) {
+                    return `Prix: ${formatDevise(context.parsed.y, devise)}`;
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: false,
+                ticks: {
+                  color: '#dfe6e9',
+                  font: { size: 12 },
+                  callback: value => formatDevise(value, devise)
+                },
+                grid: { 
+                  color: 'rgba(255,255,255,0.1)',
+                  drawBorder: false
+                }
+              },
+              x: {
+                ticks: { 
+                  color: '#dfe6e9',
+                  font: { size: 11 }
+                },
+                grid: { 
+                  color: 'rgba(255,255,255,0.05)',
+                  drawBorder: false
+                }
+              }
+            }
+          }
+        });
+      }
+      
+      // Charger au chargement de la page
+      chargerPrixSteam();
+    </script>
+    <% } %>
+
+    <section>
+      <h2>📝 Description</h2>
+      <p><%= jeu.description %></p>
+    </section>
+
+    <section>
+      <h2>🎯 Genres</h2>
+      <div class="genres-list">
+        <% jeu.genre.forEach(g => { %>
+          <a href="/genre/<%= jeu.genreOrig[jeu.genre.indexOf(g)] %>" class="genre-badge"><%= g %></a>
+        <% }); %>
+      </div>
+    </section>
+
+    <section>
+      <h2>⬇️ Téléchargement GRATUIT</h2>
+      <% if (jeu.links && jeu.links.length > 0) { %>
+        <h3 style="color: #00b894; margin-bottom: 1rem;">📥 Liens directs</h3>
+        <% jeu.links.forEach((l, i) => { %>
+          <a href="<%= l %>" class="dl-btn" target="_blank">📥 Télécharger - Lien <%= i + 1 %></a>
+        <% }); %>
+      <% } %>
+    </section>
+  </div>
+
+  <footer style="text-align: center; padding: 2rem; border-top: 2px solid #6c5ce7; margin-top: 4rem; background: #1a1d1f;">
+    <p>&copy; 2025 FluxyCracks.fr</p>
+    <p style="margin-top: 0.5rem; color: #b2bec3;">⚡ Propulsé par Fluxy Repacks</p>
+  </footer>
+</body>
+</html>

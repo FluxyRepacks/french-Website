@@ -1,0 +1,48 @@
+{
+  "1222700_A Way Out": {
+    "timestamp": 1766155164935,
+    "data": {
+      "gameId": "176067",
+      "steamAppID": "1222700",
+      "nom": "A Way Out",
+      "prixActuel": 2.99,
+      "prixNormal": 29.99,
+      "remiseActuelle": 90,
+      "meilleurPrix": {
+        "prix": 2.99,
+        "date": "11/12/2024"
+      },
+      "deals": [
+        {
+          "prix": 2.99,
+          "prixNormal": 29.99,
+          "remise": 90,
+          "timestamp": 1762419816319.7727
+        }
+      ]
+    }
+  },
+  "521890_Hello Neighbor": {
+    "timestamp": 1766155193303,
+    "data": {
+      "gameId": "161438",
+      "steamAppID": "521890",
+      "nom": "Hello Neighbor",
+      "prixActuel": 5.99,
+      "prixNormal": 29.99,
+      "remiseActuelle": 80,
+      "meilleurPrix": {
+        "prix": 4.23,
+        "date": "03/07/2024"
+      },
+      "deals": [
+        {
+          "prix": 5.99,
+          "prixNormal": 29.99,
+          "remise": 80,
+          "timestamp": 1763211835280.3308
+        }
+      ]
+    }
+  }
+}

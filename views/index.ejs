@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+ <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+<script data-cfasync="false" src="//d4bx2if8xmi89.cloudfront.net/?fixbd=1226160"></script>
+
+  <!-- SEO Meta Tags -->
+  <title>FluxyCracks.fr - <%= jeux.length %> Jeux PC Gratuits à Télécharger</title>
+  <meta name="description" content="Téléchargez gratuitement plus de <%= jeux.length %> jeux PC crackés avec liens directs et torrents. Action, Aventure, RPG, Horreur et plus encore !">
+  <meta name="keywords" content="jeux gratuits, jeux pc gratuit, télécharger jeux, jeux crackés, repacks jeux, jeux complets, téléchargement gratuit, cracks, Fluxyrepacks, Fluxycrack, Fluxy Repacks, Fluxyrepacks v3, Fluxy Repacks v3">
+  <meta name="author" content="FluxyCracks.fr">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fluxycracks.fr/">
+  <meta property="og:title" content="FluxyCracks.fr - <%= jeux.length %> Jeux PC Gratuits">
+  <meta property="og:description" content="Téléchargez gratuitement plus de <%= jeux.length %> jeux PC avec liens directs !">
+  <meta property="og:image" content="https://fluxycracks.fr/og-image.jpg">
+  <meta property="og:site_name" content="FluxyCracks.fr">
+  <meta property="og:locale" content="fr_FR">
+  
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://fluxycracks.fr/">
+  <meta name="twitter:title" content="FluxyCracks.fr - <%= jeux.length %> Jeux PC Gratuits">
+  <meta name="twitter:description" content="Téléchargez gratuitement plus de <%= jeux.length %> jeux PC.">
+  <meta name="twitter:image" content="https://fluxycracks.fr/og-image.jpg">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  
+  <!-- Theme Color -->
+  <meta name="theme-color" content="#6c5ce7">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #1a1d1f 0%, #2d3436 100%);
+      color: #dfe6e9;
+      min-height: 100vh;
+    }
+    .nav {
+      background: rgba(26,29,31,0.95);
+      padding: 1.5rem;
+      border-bottom: 3px solid #6c5ce7;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .nav h1 {
+      font-size: 2rem;
+      color: #6c5ce7;
+      text-shadow: 0 0 20px rgba(108,92,231,0.5);
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #dfe6e9;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: #6c5ce7; }
+    .nav-links input {
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      border: 2px solid #6c5ce7;
+      background: rgba(45,52,54,0.8);
+      color: white;
+    }
+    .nav-links button {
+      padding: 0.5rem 1rem;
+      background: #6c5ce7;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .nav-links button:hover { background: #5a4ed4; }
+    .hero {
+      background: linear-gradient(135deg, rgba(108,92,231,0.2) 0%, rgba(0,184,148,0.2) 100%);
+      padding: 4rem 2rem;
+      text-align: center;
+      border-bottom: 3px solid #6c5ce7;
+    }
+    .hero h2 {
+      font-size: 3rem;
+      background: linear-gradient(135deg, #6c5ce7, #00b894);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+    }
+    .hero p { font-size: 1.3rem; margin-bottom: 2rem; }
+    .stat {
+      display: inline-block;
+      margin: 1rem 2rem;
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #6c5ce7;
+    }
+    .container { 
+      max-width: 1400px; 
+      margin: 0 auto; 
+      padding: 2rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+    .card {
+      background: rgba(45,52,54,0.8);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 2px solid transparent;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      border-color: #6c5ce7;
+      box-shadow: 0 12px 48px rgba(108,92,231,0.4);
+    }
+    .card-img {
+      height: 200px;
+      overflow: hidden;
+      position: relative;
+    }
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+    .card:hover .card-img img { transform: scale(1.1); }
+    .badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #00b894;
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .card-body { padding: 1.5rem; }
+    .card-title {
+      font-size: 1.4rem;
+      color: #6c5ce7;
+      margin-bottom: 0.5rem;
+    }
+    .card-desc {
+      color: #dfe6e9;
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+    .genres {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+    .genre {
+      background: rgba(108,92,231,0.2);
+      color: #6c5ce7;
+      padding: 0.3rem 0.8rem;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      border: 1px solid #6c5ce7;
+      display: inline-block;
+      transition: all 0.3s;
+    }
+    .genre:hover {
+      background: #6c5ce7;
+      color: white;
+      transform: scale(1.05);
+    }
+    .stats {
+      display: flex;
+      gap: 1.5rem;
+      color: #dfe6e9;
+      font-size: 0.9rem;
+      margin: 1rem 0;
+    }
+    .footer-info {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.85rem;
+    }
+    .pagination {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin: 3rem 0;
+      flex-wrap: wrap;
+    }
+    .pagination button {
+      padding: 0.8rem 1.5rem;
+      background: rgba(108,92,231,0.2);
+      color: #6c5ce7;
+      border: 2px solid #6c5ce7;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    .pagination button:hover:not(:disabled) {
+      background: #6c5ce7;
+      color: white;
+    }
+    .pagination button.active {
+      background: #6c5ce7;
+      color: white;
+    }
+    .pagination button:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 2px solid #6c5ce7;
+      margin-top: 4rem;
+      background: #1a1d1f;
+    }
+    @media (max-width: 768px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero h2 { font-size: 2rem; }
+      .nav { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <h1>🎮 FluxyCracks.fr</h1>
+    <div class="nav-links">
+      <a href="/">Accueil</a>
+      <a href="/top">🔥 Top</a>
+      <a href="/multijoueur">🌐 Multi</a>
+      <form action="/recherche" method="GET" style="display: flex; gap: 0.5rem;">
+        <input type="text" name="q" placeholder="Rechercher..." value="<%= typeof recherche !== 'undefined' ? recherche : '' %>">
+        <button type="submit">🔍</button>
+      </form>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <h2>FluxyRepacks x FluxyCracks</h2>
+    <p>Et pourquoi pas en 2025 ?</p>
+    <div class="stat"><%= jeux.length %> jeux disponibles</div>
+    
+    <% if (typeof recherche !== 'undefined' && recherche) { %>
+      <p style="margin-top: 1rem; color: #00b894;">Résultats pour: "<%= recherche %>"</p>
+    <% } %>
+  </div>
+
+  <div class="container">
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div style="background: rgba(214,48,49,0.2); border: 2px solid #d63031; padding: 1.5rem; border-radius: 12px; text-align: center;">
+        ⚠️ <%= error %>
+      </div>
+    <% } %>
+
+    <div class="grid" id="gamesGrid"></div>
+    <div class="pagination" id="pagination"></div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 FluxyCracks.fr</p>
+    <p>⚡ Propulsé par Fluxy Repacks</p>
+  </footer>
+
+  <script>
+    const tousLesJeux = <%- JSON.stringify(jeux) %>;
+    const jeuxParPage = 30;
+    let pageActuelle = 1;
+
+    function afficherJeux(page) {
+      const debut = (page - 1) * jeuxParPage;
+      const fin = debut + jeuxParPage;
+      const jeuxAfficher = tousLesJeux.slice(debut, fin);
+
+      const grid = document.getElementById('gamesGrid');
+      grid.innerHTML = '';
+
+      jeuxAfficher.forEach(jeu => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.onclick = () => window.location.href = '/jeu/' + jeu._id;
+
+        card.innerHTML = `
+          <div class="card-img">
+            <img src="https://${jeu.imageUrl}" alt="${jeu.name}">
+            ${jeu.isOnline ? '<span class="badge">🌐 Multi</span>' : ''}
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">${jeu.name}</h3>
+            <p class="card-desc">${jeu.description.substring(0, 120)}...</p>
+            <div class="genres">
+              ${jeu.genre.slice(0, 3).map(g => `<span class="genre">${g}</span>`).join('')}
+            </div>
+            <div class="stats">
+              <span>👁️ ${jeu.views}</span>
+              <span>⬇️ ${jeu.downloads}</span>
+              <span>💾 ${jeu.size}</span>
+            </div>
+            <div class="footer-info">
+              <span>v${jeu.version}</span>
+              <span>${jeu.cracker}</span>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      afficherPagination();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function afficherPagination() {
+      const totalPages = Math.ceil(tousLesJeux.length / jeuxParPage);
+      const pagination = document.getElementById('pagination');
+      pagination.innerHTML = '';
+
+      const btnPrev = document.createElement('button');
+      btnPrev.textContent = '← Précédent';
+      btnPrev.disabled = pageActuelle === 1;
+      btnPrev.onclick = () => {
+        if (pageActuelle > 1) {
+          pageActuelle--;
+          afficherJeux(pageActuelle);
+        }
+      };
+      pagination.appendChild(btnPrev);
+
+      const debut = Math.max(1, pageActuelle - 2);
+      const fin = Math.min(totalPages, pageActuelle + 2);
+
+      if (debut > 1) {
+        const btn1 = document.createElement('button');
+        btn1.textContent = '1';
+        btn1.onclick = () => { pageActuelle = 1; afficherJeux(pageActuelle); };
+        pagination.appendChild(btn1);
+
+        if (debut > 2) {
+          const btnDots = document.createElement('button');
+          btnDots.textContent = '...';
+          btnDots.disabled = true;
+          pagination.appendChild(btnDots);
+        }
+      }
+
+      for (let i = debut; i <= fin; i++) {
+        const btn = document.createElement('button');
+        btn.textContent = i;
+        btn.className = i === pageActuelle ? 'active' : '';
+        btn.onclick = () => { pageActuelle = i; afficherJeux(pageActuelle); };
+        pagination.appendChild(btn);
+      }
+
+      if (fin < totalPages) {
+        if (fin < totalPages - 1) {
+          const btnDots = document.createElement('button');
+          btnDots.textContent = '...';
+          btnDots.disabled = true;
+          pagination.appendChild(btnDots);
+        }
+
+        const btnLast = document.createElement('button');
+        btnLast.textContent = totalPages;
+        btnLast.onclick = () => { pageActuelle = totalPages; afficherJeux(pageActuelle); };
+        pagination.appendChild(btnLast);
+      }
+
+      const btnNext = document.createElement('button');
+      btnNext.textContent = 'Suivant →';
+      btnNext.disabled = pageActuelle === totalPages;
+      btnNext.onclick = () => {
+        if (pageActuelle < totalPages) {
+          pageActuelle++;
+          afficherJeux(pageActuelle);
+        }
+      };
+      pagination.appendChild(btnNext);
+    }
+
+    if (tousLesJeux.length > 0) {
+      afficherJeux(1);
+    }
+  </script>
+</body>
+</html>
